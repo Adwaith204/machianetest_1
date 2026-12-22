@@ -18,3 +18,10 @@ def get_category(request):
     category_serializer_obj=CategorySerializer(category,many=True)
     category_json_data=category_serializer_obj.data
     return Response(category_json_data)
+api_view(['POST'])
+def add_food(request):
+    food=FoodSerializer(data=request.data)
+    if food.is_valid():
+        food.save()
+        return Response({"message":"Food added successfully"})
+    return Response(food.errors)
