@@ -25,3 +25,9 @@ def add_food(request):
         food.save()
         return Response({"message":"Food added successfully"})
     return Response(food.errors)
+api_view(['GET'])
+def get_food(request):
+    fooddata=Food.objects.all()
+    food_serializer_obj=FoodSerializer(fooddata,many=True)
+    food_Json_data=food_serializer_obj.data
+    return Response(food_Json_data)
