@@ -12,4 +12,9 @@ def add_category(request):
         category.save()
         return Response({"message":"Category added successfully"})
     return Response(category.errors)
-
+api_view(['GET'])
+def get_category(request):
+    category=Category.objects.all()
+    category_serializer_obj=CategorySerializer(category,many=True)
+    category_json_data=category_serializer_obj.data
+    return Response(category_json_data)
